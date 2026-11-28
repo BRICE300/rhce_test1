@@ -1,0 +1,37 @@
+---
+- name: create user with the userlist
+  hosts: all
+  become: true
+  vars_files:
+
+    - userlist.yml
+
+
+  tasks: 
+
+    - name: add user on all node
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        state: present
+      loop: "{{ users }}"
+      when: item.job == 'manager'
+
+
+- name: create user with the userlist
+  hosts: node1
+  become: true
+  vars_files:
+    
+    - userlist.yml
+      
+      
+  tasks:
+    
+    - name: add a specifique user and job on node1
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        state: present
+      loop: "{{ users }}"
+      when: item.job == 'engineer'
+
+

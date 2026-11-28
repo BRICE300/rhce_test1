@@ -1,0 +1,36 @@
+---
+- name: create a user from a file liste
+  hosts: node3
+  become: true
+  vars_files: 
+
+    - user2.yaml
+    - db-vault.yml
+
+  tasks: 
+
+    - name: add  new user
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        state: present
+        password: "{{ pw_punit | password_hash('sha512') }}"
+      loop: "{{ users }}"
+      when: item.job == 'manager'
+
+- name: create a user from a file liste
+  hosts: node2
+  become: true
+  vars_files:
+    
+    - user2.yaml
+    - db-vault.yml
+      
+  tasks:
+
+    - name: add  new user
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        state: present
+        password: "{{ pw_rajan | password_hash('sha512') }}"
+      loop: "{{ users }}"
+      when: item.job == 'intern'
