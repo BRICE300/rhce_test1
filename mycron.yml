@@ -1,0 +1,15 @@
+---
+- name: create a cronjob
+  hosts: node1
+  become: true
+
+  tasks:
+
+    - name: cronjob that run every 7 minutes
+      ansible.builtin.cron:
+        name: anishrana2001
+        minute: "*/7"
+        hour: "*"
+        user: ansible
+        job: 'logger "Youtube Channel devops-wala"'
+
