@@ -1,0 +1,26 @@
+---
+- name: create 3 user 
+  hosts: all
+  become: true
+
+
+  tasks:
+
+    - name: Add user lulu
+      ansible.builtin.user:
+        name: lulu
+        state: present
+
+    - name: Add user papa
+      ansible.builtin.user:
+        name: papa
+        state: present
+
+    - name: Add user mama
+      ansible.builtin.user:
+        name: mama
+        state: present
+
+
+
+
