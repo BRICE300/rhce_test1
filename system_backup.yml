@@ -1,0 +1,26 @@
+---
+- name: create a backup file
+  hosts: all
+  become: true
+
+
+  tasks:
+
+    - name: Install tar and gzip
+      ansible.builtin.dnf:
+        name:
+            - tar
+            - gzip
+        state: present
+
+    - name: Create a tar.gz archive of a ssh file
+      community.general.archive:
+        path: /etc/ssh/
+        dest: /var/tmp/ssh_backup.tar.gz
+        format: gz
+        force_archive: true
+        owner: root
+        group: root
+        mode: '0600'
+
+
