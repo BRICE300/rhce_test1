@@ -1,0 +1,24 @@
+---
+- name: modify the ssh config file
+  hosts: all
+  become: true
+
+
+  tasks:
+
+    - name: modify /etc/ssh/sshd_config
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^X11Forwarding'
+        line: "X11Forwarding no"
+      notify: restart ssh 
+  handlers:
+
+    - name: Restart ssh
+      ansible.builtin.service:
+        name: sshd
+        state: restarted
+
+
+      
+
